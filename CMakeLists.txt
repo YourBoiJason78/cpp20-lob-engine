@@ -30,3 +30,10 @@ add_test(NAME SPSCQueueTests COMMAND test_spsc)
 
 add_executable(bench_spsc benchmarks/bench_spsc.cpp)
 target_link_libraries(bench_spsc PRIVATE benchmark::benchmark pthread)
+
+add_executable(test_pool tests/test_pool.cpp)
+target_link_libraries(test_pool PRIVATE GTest::gtest_main)
+add_test(NAME ObjectPoolTests COMMAND test_pool)
+
+add_executable(bench_pool benchmarks/bench_pool.cpp)
+target_link_libraries(bench_pool PRIVATE benchmark::benchmark)
