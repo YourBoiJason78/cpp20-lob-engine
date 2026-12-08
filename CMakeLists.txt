@@ -44,3 +44,7 @@ add_test(NAME LimitOrderBookTests COMMAND test_lob)
 
 add_executable(bench_lob benchmarks/bench_lob.cpp)
 target_link_libraries(bench_lob PRIVATE benchmark::benchmark)
+
+add_executable(test_pipeline tests/test_pipeline.cpp)
+target_link_libraries(test_pipeline PRIVATE GTest::gtest_main pthread)
+add_test(NAME EndToEndPipelineTests COMMAND test_pipeline)
