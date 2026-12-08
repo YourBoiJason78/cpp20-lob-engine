@@ -37,3 +37,10 @@ add_test(NAME ObjectPoolTests COMMAND test_pool)
 
 add_executable(bench_pool benchmarks/bench_pool.cpp)
 target_link_libraries(bench_pool PRIVATE benchmark::benchmark)
+
+add_executable(test_lob tests/test_lob.cpp)
+target_link_libraries(test_lob PRIVATE GTest::gtest_main)
+add_test(NAME LimitOrderBookTests COMMAND test_lob)
+
+add_executable(bench_lob benchmarks/bench_lob.cpp)
+target_link_libraries(bench_lob PRIVATE benchmark::benchmark)
