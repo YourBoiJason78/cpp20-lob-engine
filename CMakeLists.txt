@@ -48,3 +48,6 @@ target_link_libraries(bench_lob PRIVATE benchmark::benchmark)
 add_executable(test_pipeline tests/test_pipeline.cpp)
 target_link_libraries(test_pipeline PRIVATE GTest::gtest_main pthread)
 add_test(NAME EndToEndPipelineTests COMMAND test_pipeline)
+
+add_executable(lob_engine src/main.cpp)
+target_link_libraries(lob_engine PRIVATE pthread)
