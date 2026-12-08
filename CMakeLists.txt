@@ -21,3 +21,12 @@ set(BENCHMARK_ENABLE_TESTING OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest googlebenchmark)
 
 include_directories(include)
+
+enable_testing()
+
+add_executable(test_spsc tests/test_spsc.cpp)
+target_link_libraries(test_spsc PRIVATE GTest::gtest_main pthread)
+add_test(NAME SPSCQueueTests COMMAND test_spsc)
+
+add_executable(bench_spsc benchmarks/bench_spsc.cpp)
+target_link_libraries(bench_spsc PRIVATE benchmark::benchmark pthread)
