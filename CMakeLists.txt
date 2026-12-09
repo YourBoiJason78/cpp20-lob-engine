@@ -51,3 +51,7 @@ add_test(NAME EndToEndPipelineTests COMMAND test_pipeline)
 
 add_executable(lob_engine src/main.cpp)
 target_link_libraries(lob_engine PRIVATE pthread)
+
+add_executable(test_udp_network tests/test_udp_network.cpp)
+target_link_libraries(test_udp_network PRIVATE GTest::gtest_main pthread)
+add_test(NAME UdpNetworkPipelineTests COMMAND test_udp_network)
