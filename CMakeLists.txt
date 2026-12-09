@@ -61,3 +61,6 @@ target_link_libraries(test_risk_gateway PRIVATE GTest::gtest_main)
 add_test(NAME RiskGatewayTests COMMAND test_risk_gateway)
 
 add_executable(feed_publisher src/feed_publisher.cpp)
+
+add_executable(live_gateway src/live_gateway.cpp)
+target_link_libraries(live_gateway PRIVATE pthread)
