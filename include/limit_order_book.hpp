@@ -140,6 +140,14 @@ public:
         return asks_.begin()->first;
     }
 
+    [[nodiscard]] std::uint64_t best_bid_volume() const noexcept {
+        return bids_.empty() ? 0 : bids_.begin()->second.total_volume;
+    }
+
+    [[nodiscard]] std::uint64_t best_ask_volume() const noexcept {
+        return asks_.empty() ? 0 : asks_.begin()->second.total_volume;
+    }
+
     [[nodiscard]] std::size_t active_orders() const noexcept {
         return order_pool_.allocated();
     }

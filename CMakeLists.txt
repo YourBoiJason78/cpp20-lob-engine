@@ -55,3 +55,9 @@ target_link_libraries(lob_engine PRIVATE pthread)
 add_executable(test_udp_network tests/test_udp_network.cpp)
 target_link_libraries(test_udp_network PRIVATE GTest::gtest_main pthread)
 add_test(NAME UdpNetworkPipelineTests COMMAND test_udp_network)
+
+add_executable(test_risk_gateway tests/test_risk_gateway.cpp)
+target_link_libraries(test_risk_gateway PRIVATE GTest::gtest_main)
+add_test(NAME RiskGatewayTests COMMAND test_risk_gateway)
+
+add_executable(feed_publisher src/feed_publisher.cpp)
